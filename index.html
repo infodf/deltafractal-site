@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delta Fractal LLC</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink: #15181B;
+    --bone: #E9E6DE;
+    --muted: #8B8F94;
+    --brass: #9C7A48;
+    --hairline: rgba(233,230,222,0.14);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html, body {
+    height:100%;
+    background:var(--ink);
+  }
+
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:var(--bone);
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+    padding: 6vh 6vw;
+    text-align:center;
+  }
+
+  .mark{
+    width: 58px;
+    height: auto;
+    margin-bottom: 2.2rem;
+  }
+
+  .mark polygon{
+    fill: var(--bone);
+  }
+
+  .wordmark{
+    font-size: clamp(1.5rem, 4vw, 2.35rem);
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .tagline{
+    margin-top: 0.9rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: clamp(0.85rem, 1.6vw, 0.98rem);
+    color: var(--muted);
+    letter-spacing: 0.01em;
+    max-width: 30ch;
+  }
+
+  .rule{
+    width: 34px;
+    height: 1px;
+    background: var(--hairline);
+    margin: 2.4rem 0;
+  }
+
+  .contact{
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+
+  .contact a{
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .contact a:hover,
+  .contact a:focus-visible{
+    color: var(--bone);
+  }
+
+  footer{
+    position: fixed;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    text-align:center;
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    opacity: 0.55;
+  }
+
+  .fade{
+    animation: rise 900ms ease-out both;
+  }
+  .fade.d1{ animation-delay: 60ms; }
+  .fade.d2{ animation-delay: 180ms; }
+  .fade.d3{ animation-delay: 300ms; }
+
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(6px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .fade{ animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <svg class="mark fade" viewBox="20 65 460 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="lift" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="4" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.4"/>
+      </filter>
+    </defs>
+    <g filter="url(#lift)">
+      <polygon points="204,162 199,160 45,429 42,435 44,441 80,441 80,429 65,429 64,425 210,171"/>
+      <polygon points="454,436 438,411 407,411 414,428 107,429 108,442 449,442"/>
+      <polygon points="246,84 215,137 225,143 236,125 240,125 389,385 426,387 257,93"/>
+    </g>
+  </svg>
+
+  <div class="wordmark fade d1">Delta&nbsp;Fractal</div>
+  <div class="tagline fade d2">Technology consulting for family offices and principals.</div>
+
+  <div class="rule fade d2"></div>
+
+  <div class="contact fade d3"><a href="mailto:info@deltafractal.com">info@deltafractal.com</a></div>
+
+  <footer>&copy; 2026 Delta Fractal LLC</footer>
+
+</body>
+</html>
